@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keystone — diagnose the concept under the mistake</title>
+<meta name="description" content="Keystone finds the prerequisite concept that actually broke a wrong answer, then spends your remaining study minutes repairing that — not the symptom.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191713'/%3E%3Cpath d='M9 21V11h4l3 6 3-6h4v10h-3v-5l-2.5 5h-3L12 16v5z' fill='%23f6f3ec'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <div class="name">Keystone</div>
+        <div class="tagline">Your wrong answer rarely lives where you think it does.</div>
+      </div>
+    </div>
+    <div class="course">
+      <strong id="course-title">Microeconomics 101</strong>
+      <span id="course-sub"></span>
+    </div>
+  </div>
+  <nav class="wrap tabs" aria-label="Sections">
+    <button class="tab on" data-view="diagnose">Diagnose</button>
+    <button class="tab" data-view="map">Concept map</button>
+    <button class="tab" data-view="plan">Plan</button>
+    <button class="tab" data-view="evidence">Evidence</button>
+    <button class="tab" data-view="method">Method</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="view on" id="view-diagnose" aria-live="polite"></section>
+  <section class="view" id="view-map"></section>
+  <section class="view" id="view-plan"></section>
+  <section class="view" id="view-evidence"></section>
+  <section class="view" id="view-method"></section>
+</main>
+
+<footer class="wrap foot">
+  <span>Keystone · ConstructEd 2026 · runs offline, collects nothing.</span>
+  <span><a href="https://github.com/hwj030917-dev/keystone">source</a></span>
+</footer>
+
+<script src="src/data.js"></script>
+<script src="src/core.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
