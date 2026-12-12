@@ -11,7 +11,7 @@ Built for [ConstructEd 2026](https://constructed-2026.devpost.com/) (Understand 
 Runs offline from two files: no account, no server, no network, no data collected.
 
 - **Live prototype:** https://hwj030917-dev.github.io/keystone/
-- **Demo video:** (link added after upload)
+- **Demo video:** https://youtu.be/bFXEqBb2PoA
 
 ---
 

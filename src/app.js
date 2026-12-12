@@ -130,7 +130,7 @@
     const card = el('div', 'card q');
     const target = concept(item.c);
     card.innerHTML = `
-      <div class="qtop"><span class="eyebrow">Question ${app.asked + 1} of ${app.maxItems}</span><span class="dots">${dots}</span></div>
+      <div class="qtop"><span class="eyebrow">Question ${Math.min(app.asked + 1, app.maxItems)} of ${app.maxItems}</span><span class="dots">${dots}</span></div>
       <p class="stem">${esc(item.q)}</p>
       <div class="options"></div>`;
 
@@ -295,11 +295,12 @@
     graph.order.forEach((id) => {
       graph.byId[id].preds.forEach((p) => {
         const a = pos[p.id], b = pos[id];
-        const mx = (a.x + b.x) / 2;
         const weak = Math.min(eff[p.id], eff[id]);
-        edges.push(`<path d="M${a.x + 26},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x - 26},${b.y}"
-          fill="none" stroke="${weak < 0.45 ? '#c08457' : '#cfc6b4'}" stroke-width="${weak < 0.45 ? 2 : 1.2}"
-          opacity="${weak < 0.45 ? 0.85 : 0.7}" marker-end="url(#arrow)"/>`);
+        const x1 = a.x + 24, x2 = b.x - 26;
+        const c1 = x1 + (x2 - x1) * 0.45, c2 = x1 + (x2 - x1) * 0.55;
+        edges.push(`<path d="M${x1},${a.y} C${c1},${a.y} ${c2},${b.y} ${x2},${b.y}"
+          fill="none" stroke="${weak < 0.45 ? '#b06a42' : '#d6cdb9'}" stroke-width="${weak < 0.45 ? 1.8 : 0.9}"
+          opacity="${weak < 0.45 ? 0.9 : 0.55}" marker-end="url(#arrow)"/>`);
       });
     });
 
@@ -485,7 +486,7 @@
       btn.disabled = true;
       btn.textContent = 'Running 300 students…';
       setTimeout(() => {
-        const seed = 20261212 + Math.floor(Math.random() * 999);
+        const seed = app.evalResult ? 20261212 + 1 + Math.floor(Math.random() * 999) : 20261212;
         app.evalResult = C.runEval(course, graph, { n: 300, minutes: 45, seed });
         renderEvidence();
       }, 30);

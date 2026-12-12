@@ -150,7 +150,7 @@ button { font-family: inherit; }
 .graph { width: 100%; height: auto; display: block; }
 .col-label { font-size: 10.5px; fill: #a49a86; letter-spacing: .08em; text-transform: uppercase; font-family: var(--sans); }
 .node { cursor: pointer; }
-.node .node-label { font-size: 9.5px; fill: #4a453b; font-family: var(--sans); pointer-events: none; }
+.node .node-label { font-size: 11px; fill: #4a453b; font-family: var(--sans); pointer-events: none; }
 .node.hover circle { stroke: var(--ink); }
 .node circle { transition: transform .12s; }
 .detail { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; align-self: start; position: sticky; top: 128px; }
